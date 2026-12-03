@@ -62,7 +62,15 @@ function readReleases(): Release[] {
       minimumSystemVersion: tag("sparkle:minimumSystemVersion") ?? "",
       url,
       bytes: Number(attr("length") ?? 0),
-      notes: tag("description"),
+      // generate_appcast wraps embedded HTML notes in CDATA. That is XML-only
+      // syntax: an HTML parser reads `<![CDATA[` as a bogus comment that runs
+      // to the first `>`, eating the notes' opening tag and leaving `]]>` on
+      // the page as text. Unwrap it before rendering.
+      notes:
+        tag("description")
+          ?.replace(/^<!\[CDATA\[/, "")
+          .replace(/\]\]>$/, "")
+          .trim() || null,
     };
   });
 
@@ -219,7 +227,7 @@ export default function Releases() {
 
                   {release.notes && (
                     <div
-                      className="mt-5 pt-5 border-t text-sm text-[#b9c4ec] leading-relaxed"
+                      className="mt-5 pt-5 border-t text-sm text-[#b9c4ec] leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mt-1.5 [&_li:first-child]:mt-0 [&_strong]:text-[#eef1ff]"
                       style={{ borderColor: "rgba(61,217,255,0.12)" }}
                       // Release notes come from our own signed appcast, written
                       // by scripts/release.sh — not from user input.
