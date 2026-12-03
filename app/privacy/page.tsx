@@ -52,7 +52,7 @@ export default function PrivacyPolicy() {
               PRIVACY POLICY
             </h1>
             <p className="text-sm text-[#6f7cae] font-family-orbitron">
-              Last Updated: July 15, 2026
+              Last Updated: December 3, 2026
             </p>
           </div>
 
@@ -60,6 +60,9 @@ export default function PrivacyPolicy() {
             <section>
               <p>
                 At <strong>Melodash</strong> (developed by the <strong>LumbazzZ Team</strong>), we believe your data should belong to you. Our app is designed from the ground up as a fully local, on-device experience. <strong>We do not collect, store, or transmit your personal data.</strong>
+              </p>
+              <p className="mt-4">
+                Melodash comes in two versions: the <strong>Mac App Store version</strong>, and the <strong>direct download</strong> from melodash.app. Both handle your camera, microphone, and saved data the same way. They differ only in Apple Music support and lyric lookups (sections 3 and 5).
               </p>
             </section>
 
@@ -98,7 +101,7 @@ export default function PrivacyPolicy() {
                 3. Apple Music & MusicKit
               </h2>
               <p>
-                If you choose to use Apple Music as a backing track source:
+                <em>Direct download only. The Mac App Store version does not include Apple Music.</em> If you choose to use Apple Music as a backing track source:
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-sm">
                 <li>The app requests native macOS system permission to connect to your Apple Music subscription.</li>
@@ -114,6 +117,9 @@ export default function PrivacyPolicy() {
               <p>
                 Your player profiles, avatars, game scores, and catalog settings are saved locally on your device using Apple's <strong>SwiftData</strong> framework. This data does not sync to our servers and remains secure on your physical storage.
               </p>
+              <p>
+                Songs and lyric (.lrc) files you import are read only from the files you choose. Their lyrics are saved alongside your catalog on your device. Your files are never uploaded or shared.
+              </p>
             </section>
 
             <section className="space-y-3">
@@ -121,7 +127,10 @@ export default function PrivacyPolicy() {
                 5. Outbound Requests
               </h2>
               <p>
-                To retrieve synchronized lyrics for imported local songs, the app may perform metadata lookups against public APIs (such as lyric repositories). These requests send only the song title and artist name to retrieve text content. No user-identifying data or device IDs are ever included in these search queries.
+                <strong>Mac App Store version:</strong> the app makes no network requests at all. It has no network access, so nothing leaves your Mac.
+              </p>
+              <p>
+                <strong>Direct download:</strong> to retrieve synchronized lyrics for Apple Music songs, the app may perform lookups against public lyric APIs. These requests send only the song title, artist name, and track length to retrieve text content. No user-identifying data or device IDs are ever included in these search queries. The app also checks melodash.app for updates, which sends only the app version and standard request information.
               </p>
             </section>
 
