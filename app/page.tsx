@@ -325,7 +325,7 @@ export default function Home() {
             <span>BGM</span>
           </button>
           <a
-            href="/releases/Melodash-1.0.dmg"
+            href="/releases/Melodash-1.1.dmg"
             download
             className="btn-nav-download"
           >
@@ -369,7 +369,7 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap gap-[18px] items-center">
               <a
-                href="/releases/Melodash-1.0.dmg"
+                href="/releases/Melodash-1.1.dmg"
                 download
                 className="btn-hero-download"
               >
@@ -825,7 +825,7 @@ export default function Home() {
             Grab the mic, gather your people, and find out who really puts on the best show.
           </p>
           <a
-            href="/releases/Melodash-1.0.dmg"
+            href="/releases/Melodash-1.1.dmg"
             download
             className="btn-cta-download"
           >
@@ -1105,7 +1105,7 @@ export default function Home() {
 
           {/* Mobile Download button */}
           <a
-            href="/releases/Melodash-1.0.dmg"
+            href="/releases/Melodash-1.1.dmg"
             download
             onClick={() => setMenuOpen(false)}
             className="btn-nav-download text-lg px-8 py-3"
