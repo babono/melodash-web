@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import CosmicBackground from "./components/CosmicBackground";
+import { APP_STORE_URL, DIRECT_DOWNLOAD_URL } from "./links";
 
 // Genre chips for the scrolling marquee in the Songs section.
 //
@@ -325,8 +326,7 @@ export default function Home() {
             <span>BGM</span>
           </button>
           <a
-            href="/releases/Melodash-1.1.dmg"
-            download
+            href={APP_STORE_URL}
             className="btn-nav-download"
           >
             Download
@@ -369,19 +369,25 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap gap-[18px] items-center">
               <a
-                href="/releases/Melodash-1.1.dmg"
-                download
+                href={APP_STORE_URL}
                 className="btn-hero-download"
               >
                 <svg width="19" height="23" viewBox="0 0 24 24" fill="#2f48a5" aria-hidden="true">
                   <path d="M16.5 1.6c0 1.2-.5 2.4-1.3 3.2-.9.9-2.3 1.6-3.5 1.5-.1-1.2.5-2.4 1.3-3.2.9-.9 2.4-1.6 3.5-1.5zM20.3 17c-.5 1.2-.8 1.7-1.5 2.8-1 1.5-2.3 3.4-4 3.4-1.5 0-1.9-1-3.9-1-2 0-2.5 1-3.9 1-1.7 0-3-1.7-4-3.2-2.7-4-3-8.7-1.3-11.2 1.2-1.8 3-2.8 4.8-2.8 1.8 0 2.9 1 4.4 1 1.4 0 2.3-1 4.4-1 1.6 0 3.2.9 4.4 2.4-3.8 2.1-3.2 7.6.6 8.8z" />
                 </svg>
-                Download for Mac
+                Get it on the Mac App Store
               </a>
               <div className="text-[13px] text-[#8b97c4] leading-[1.5]">
-                Free · macOS 15 or later<br />Universal (Apple silicon &amp; Intel)
+                Free · macOS 15 or later
               </div>
             </div>
+            <p className="mt-5 mb-0 text-[13px] text-[#8b97c4] leading-[1.5]">
+              Want to sing with Apple Music?{" "}
+              <a href={DIRECT_DOWNLOAD_URL} download className="text-[#9be9ff] underline underline-offset-2 hover:text-white transition-colors">
+                Download the DMG
+              </a>{" "}
+              instead.
+            </p>
           </div>
 
           {/* app window mock */}
@@ -743,7 +749,7 @@ export default function Home() {
               MusicKit
             </h3>
             <p className="text-[#a6b1da] leading-[1.55] m-0 text-[14.5px]">
-              Brings Apple Music in, so players can search and perform from a huge catalog of licensed songs.
+              Brings Apple Music in, so players can search and perform from a huge catalog of licensed songs. Direct download version only.
             </p>
           </div>
           <div className="rounded-[22px] p-[26px] bg-[rgba(0,0,0,0.35)] border-[1.5px] border-[rgba(61,217,255,0.28)] backdrop-blur-[4px]">
@@ -825,22 +831,28 @@ export default function Home() {
             Grab the mic, gather your people, and find out who really puts on the best show.
           </p>
           <a
-            href="/releases/Melodash-1.1.dmg"
-            download
+            href={APP_STORE_URL}
             className="btn-cta-download"
           >
             <svg width="20" height="24" viewBox="0 0 24 24" fill="#2f48a5" aria-hidden="true">
               <path d="M16.5 1.6c0 1.2-.5 2.4-1.3 3.2-.9.9-2.3 1.6-3.5 1.5-.1-1.2.5-2.4 1.3-3.2.9-.9 2.4-1.6 3.5-1.5zM20.3 17c-.5 1.2-.8 1.7-1.5 2.8-1 1.5-2.3 3.4-4 3.4-1.5 0-1.9-1-3.9-1-2 0-2.5 1-3.9 1-1.7 0-3-1.7-4-3.2-2.7-4-3-8.7-1.3-11.2 1.2-1.8 3-2.8 4.8-2.8 1.8 0 2.9 1 4.4 1 1.4 0 2.3-1 4.4-1 1.6 0 3.2.9 4.4 2.4-3.8 2.1-3.2 7.6.6 8.8z" />
             </svg>
-            Download for Mac
+            Get it on the Mac App Store
           </a>
           <div className="mt-4 text-[13px] text-[#8b97c4]">
-            Free · macOS 15 or later · Universal (Apple silicon &amp; Intel)
+            Free · macOS 15 or later
+          </div>
+          <div className="mt-2 text-[13px] text-[#8b97c4]">
+            Want to sing with Apple Music?{" "}
+            <a href={DIRECT_DOWNLOAD_URL} download className="text-[#9be9ff] underline underline-offset-2 hover:text-white transition-colors">
+              Download the DMG
+            </a>{" "}
+            instead (Apple silicon &amp; Intel).
           </div>
           {/* Builds before 1.0 shipped without an updater, so they cannot pull
               this release themselves — those users have to come back once. */}
           <div className="mt-2 text-[12px] text-[#6f7bab]">
-            Already have Melodash from an earlier download? Grab this version once —
+            Already have Melodash from a download before 1.0? Grab the DMG once —
             it updates itself from here on.
           </div>
         </div>
@@ -1105,8 +1117,7 @@ export default function Home() {
 
           {/* Mobile Download button */}
           <a
-            href="/releases/Melodash-1.1.dmg"
-            download
+            href={APP_STORE_URL}
             onClick={() => setMenuOpen(false)}
             className="btn-nav-download text-lg px-8 py-3"
           >
