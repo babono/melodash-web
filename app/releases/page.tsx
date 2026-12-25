@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import CosmicBackground from "../components/CosmicBackground";
+import { APP_STORE_URL } from "../links";
 
 export const metadata: Metadata = {
   title: "Releases · Melodash",
@@ -141,9 +142,17 @@ export default function Releases() {
             RELEASES
           </h1>
           <p className="text-[#b9c4ec] leading-relaxed text-sm md:text-base max-w-[560px]">
-            Every version of Melodash, newest first. Installed copies update
-            themselves — you only need this page for a fresh install, or to go
-            back to an older build.
+            Every direct download of Melodash, newest first. Installed copies
+            update themselves — you only need this page for a fresh install, or
+            to go back to an older build.
+          </p>
+          <p className="mt-3 text-[#b9c4ec] leading-relaxed text-sm md:text-base max-w-[560px]">
+            Melodash is also on the{" "}
+            <a href={APP_STORE_URL} className="text-[#9be9ff] underline underline-offset-2 hover:text-white transition-colors">
+              Mac App Store
+            </a>
+            . That version updates through the App Store, has its own version
+            numbers, and does not include Apple Music.
           </p>
         </div>
 

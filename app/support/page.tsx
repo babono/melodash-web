@@ -1,6 +1,7 @@
 "use client";
 
 import CosmicBackground from "../components/CosmicBackground";
+import { APP_STORE_URL } from "../links";
 
 export default function SupportPage() {
   return (
@@ -96,7 +97,11 @@ export default function SupportPage() {
                     Why can't I play Apple Music songs?
                   </h3>
                   <p className="text-sm">
-                    Apple Music playback requires an active <strong>Apple Music subscription</strong>. 
+                    Apple Music is only available in the <a href="/releases" className="text-[#9be9ff] underline underline-offset-2 hover:text-white transition-colors">direct download</a>. 
+                    The <a href={APP_STORE_URL} className="text-[#9be9ff] underline underline-offset-2 hover:text-white transition-colors">Mac App Store version</a> plays the demo song and audio files you import. 
+                  </p>
+                  <p className="text-sm mt-2">
+                    In the direct download, Apple Music playback requires an active <strong>Apple Music subscription</strong>. 
                     Ensure you are signed in with the Apple ID associated with your subscription in your system settings. 
                     Note that Apple Music tracks cannot be played on the Xcode simulator; you must run the app on a physical Mac.
                   </p>
